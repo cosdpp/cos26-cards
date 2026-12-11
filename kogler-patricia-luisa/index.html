@@ -1,48 +1,726 @@
+
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>Patricia Kogler’s Card</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patricia Kogler | Personal Card</title>
+    <meta name="description" content="A little introduction to Patricia Kogler – Content Strategy, Digital Communication and Scuba Diving.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
-      /* Styling */
+        /* ------------------------------
+           COLORS & GENERAL SETTINGS
+        ------------------------------ */
+
+        :root {
+            --deep-ocean: #092C3A;
+            --warm-sand: #E8D9BE;
+            --coral-pop: #FF7568;
+            --ocean-light: #174454;
+            --muted: #A7B7B7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--deep-ocean);
+            color: var(--warm-sand);
+            font-family: 'Space Grotesk', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1050px, 88%);
+            margin: auto;
+        }
+
+        .accent {
+            color: var(--coral-pop);
+        }
+
+        .mono {
+            font-family: 'DM Mono', monospace;
+            letter-spacing: 2px;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+
+        /* ------------------------------
+           NAVIGATION
+        ------------------------------ */
+
+        header {
+            width: 100%;
+            padding: 28px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 14px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .nav-links a {
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--coral-pop);
+        }
+
+        /* ------------------------------
+           HERO SECTION
+        ------------------------------ */
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px 90px;
+        }
+
+        .profile-image {
+            width: 165px;
+            height: 165px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center;
+            border: 3px solid var(--coral-pop);
+            margin-bottom: 35px;
+            box-shadow: 0 0 45px rgba(255,117,104,0.12);
+        }
+
+        .hero h1 {
+            font-size: clamp(55px, 9vw, 100px);
+            line-height: 1;
+            letter-spacing: -5px;
+            margin: 18px 0;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(13px, 2vw, 17px);
+            color: var(--muted);
+            margin-top: 15px;
+        }
+
+        .hero-description {
+            max-width: 520px;
+            color: var(--muted);
+            margin-top: 25px;
+            font-size: 15px;
+        }
+
+        .scroll-link {
+            margin-top: 65px;
+            color: var(--coral-pop);
+            transition: letter-spacing 0.3s;
+        }
+
+        .scroll-link:hover {
+            letter-spacing: 3px;
+        }
+
+        /* ------------------------------
+           GENERAL SECTIONS
+        ------------------------------ */
+
+        section {
+            padding: 110px 0;
+            border-top: 1px solid rgba(232,217,190,0.17);
+        }
+
+        .section-number {
+            color: var(--coral-pop);
+            margin-bottom: 22px;
+        }
+
+        h2 {
+            font-size: clamp(38px, 6vw, 65px);
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 30px;
+        }
+
+        .section-text {
+            max-width: 690px;
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .section-text p + p {
+            margin-top: 18px;
+        }
+
+        /* ------------------------------
+           DIVING SECTION
+        ------------------------------ */
+
+        .diving-section {
+            background: var(--ocean-light);
+            padding: 110px 0;
+        }
+
+        .diving-image {
+            width: 100%;
+            max-height: 390px;
+            object-fit: cover;
+            object-position: center;
+            margin: 45px 0 35px;
+            filter: saturate(0.85);
+        }
+
+        .diving-caption {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: -25px;
+            margin-bottom: 35px;
+        }
+
+        /* ------------------------------
+           EXPERIENCE / TIMELINE
+        ------------------------------ */
+
+        .timeline {
+            margin-top: 45px;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 30px;
+            padding: 25px 0;
+            border-bottom: 1px solid rgba(232,217,190,0.15);
+        }
+
+        .timeline-item:first-child {
+            border-top: 1px solid rgba(232,217,190,0.15);
+        }
+
+        .timeline-company {
+            color: var(--coral-pop);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .timeline-role {
+            font-size: 16px;
+        }
+
+        .timeline-description {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        /* ------------------------------
+           HOBBIES
+        ------------------------------ */
+
+        .hobbies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px 25px;
+            margin-top: 35px;
+            max-width: 800px;
+        }
+
+        .hobby {
+            color: var(--warm-sand);
+            font-size: 17px;
+        }
+
+        .hobby::before {
+            content: "✳";
+            color: var(--coral-pop);
+            margin-right: 10px;
+        }
+
+        /* ------------------------------
+           CONTACT
+        ------------------------------ */
+
+        .contact-section {
+            text-align: center;
+            padding: 120px 0;
+        }
+
+        .contact-section h2 {
+            margin-bottom: 20px;
+        }
+
+        .contact-text {
+            color: var(--muted);
+            margin-bottom: 35px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .social-links a {
+            font-size: 14px;
+            border-bottom: 1px solid var(--coral-pop);
+            padding-bottom: 5px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--coral-pop);
+        }
+
+        /* ------------------------------
+           FOOTER
+        ------------------------------ */
+
+        footer {
+            border-top: 1px solid rgba(232,217,190,0.17);
+            padding: 28px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--muted);
+            font-size: 11px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        /* ------------------------------
+           ANIMATIONS
+        ------------------------------ */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ------------------------------
+           RESPONSIVE DESIGN
+        ------------------------------ */
+
+        @media (max-width: 650px) {
+
+            .nav-links {
+                gap: 12px;
+                font-size: 10px;
+            }
+
+            .logo {
+                font-size: 11px;
+            }
+
+            .hero {
+                min-height: 85vh;
+            }
+
+            .profile-image {
+                width: 135px;
+                height: 135px;
+            }
+
+            .hero h1 {
+                letter-spacing: -3px;
+            }
+
+            section,
+            .diving-section {
+                padding: 75px 0;
+            }
+
+            .timeline-item {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+
+            .footer-content {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
     </style>
-  </head>
-  </head>
-  <body>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
     <header>
-      <h1>Patricia Kogler</h1>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">PATRICIA K<span class="accent">.</span></a>
+
+                <div class="nav-links">
+                    <a href="#about">ABOUT</a>
+                    <a href="#diving">DIVING</a>
+                    <a href="#journey">JOURNEY</a>
+                    <a href="#contact">CONTACT</a>
+                </div>
+            </nav>
+        </div>
     </header>
+
+
+    <!-- HERO -->
+
     <main>
-      <section aria-labelledby="bio-heading">
-        <h2 id="bio-heading">Bio</h2>
-        <p style="letter-spacing: 1.5px; width: 75%;">Hi, I'm a creative and curious person with a background in Health & Tourism Management and a growing passion for Content Strategy, Digital Communication and User Experience.
 
-I enjoy combining creativity with strategic thinking, exploring new ideas and finding ways to make digital experiences more engaging and meaningful. I'm always interested in learning new skills, discovering different perspectives and turning ideas into something tangible.
+    <div class="hero">
 
-Outside of work and university, I'm a passionate Scuba Diving Instructor who loves being underwater and exploring the world. You'll also find me travelling, taking photos, experimenting in the kitchen or working on creative projects. I'm passionate about animals, enjoy baking and cooking, and have a strong interest in tattoo art and creative forms of self-expression.
+        <!-- Replace profile.jpg with your own photo -->
+        <img
+            src="profile.jpg"
+            alt="Portrait of Patricia Kogler"
+            class="profile-image"
+        >
 
-I love trying new things, stepping outside my comfort zone and finding inspiration in everyday life.</p>
-      </section>
-      <section aria-labelledby="hobbies-heading">
-        <h2 id="hobbies-heading">Hobbies</h2>
-        <ul><li>Scuba Diving Instructor</li>
-        <li>Photography & Videography</li>
-        <li>Travelling & Exploring New Cultures</li>
-        <li>Baking & Cooking</li>
-        <li>Animals & Animal Welfare</li>
-        <li>Tattoo Art & Creative Expression</li>
-        <li>Sports & Outdoor Activities</li></ul>
-      </section>
-      <section aria-labelledby="workxp-heading">
-        <h2 id="workxp-heading">Work Experience</h2>
-        <ul><li><strong>TÜV SÜD Akademie</strong> - Web Content & E-Commerce</li>
-        <li><strong>Ocean Lovers Taganga </strong> - Social Media & Marketing</li>
-        <li><strong>Creative Media Kos</strong> - Marketing Assistant</li>
-        <li><strong>TÜV SÜD</strong> - HR Internship</li></ul>
-      </section>
-    </main>
+        <div class="mono accent">HELLO, I'M</div>
+
+        <h1>Patricia<br>Kogler<span class="accent">.</span></h1>
+
+        <div class="hero-subtitle">
+            Content Strategy · Digital Communication · Scuba Diving
+        </div>
+
+        <p class="hero-description">
+            Creative mind, curious soul and always ready
+            to explore something new.
+        </p>
+
+        <a href="#about" class="scroll-link mono">
+            SCROLL TO EXPLORE ↓
+        </a>
+
+    </div>
+
+
+    <!-- ABOUT ME -->
+
+    <section id="about">
+        <div class="container reveal">
+
+            <div class="section-number mono">01 / ABOUT ME</div>
+
+            <h2>
+                Curious mind.<br>
+                Creative thinking<span class="accent">.</span>
+            </h2>
+
+            <div class="section-text">
+
+                <p>
+                    Hi, I'm Patricia! I'm a curious and creative person
+                    with a background in Health & Tourism Management,
+                    currently exploring Content Strategy, Digital
+                    Communication and User Experience.
+                </p>
+
+                <p>
+                    I'm currently pursuing a Master's degree in
+                    Content Strategy and enjoy bringing together
+                    creativity and strategic thinking, learning new
+                    things and turning ideas into meaningful experiences.
+                </p>
+
+                <p>
+                    I'm particularly interested in how people interact
+                    with digital content and how good communication
+                    can make a difference.
+                </p>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- DIVING -->
+
+    <section id="diving" class="diving-section">
+        <div class="container reveal">
+
+            <div class="section-number mono">02 / BELOW THE SURFACE</div>
+
+            <h2>
+                Life is better<br>
+                underwater<span class="accent">.</span>
+            </h2>
+
+            <div class="section-text">
+
+                <p>
+                    Beyond the digital world, you'll often find me
+                    underwater. I'm a Scuba Diving Instructor with
+                    a passion for exploring the ocean, discovering
+                    new places and sharing the experience of diving
+                    with others.
+                </p>
+
+                <p>
+                    My diving journey has taken me to Colombia,
+                    where I worked with Ocean Lovers Taganga,
+                    combining my love for diving with social media,
+                    marketing and storytelling.
+                </p>
+
+                <p>
+                    For me, diving is about curiosity, connection,
+                    adventure and seeing the world from a completely
+                    different perspective.
+                </p>
+
+            </div>
+
+            <!-- Optional diving photo -->
+            <img
+                src="diving.jpg"
+                alt="Scuba diving and underwater exploration"
+                class="diving-image"
+            >
+
+            <div class="diving-caption mono">
+                A DIFFERENT PERSPECTIVE.
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- WORK EXPERIENCE -->
+
+    <section id="journey">
+        <div class="container reveal">
+
+            <div class="section-number mono">03 / MY JOURNEY</div>
+
+            <h2>
+                Where I've<br>
+                been<span class="accent">.</span>
+            </h2>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <div class="timeline-company">
+                        TÜV SÜD Akademie
+                    </div>
+                    <div>
+                        <div class="timeline-role">
+                            Web Content & E-Commerce
+                        </div>
+                        <div class="timeline-description">
+                            Digital content, webshop management and
+                            online communication.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-company">
+                        Ocean Lovers Taganga
+                    </div>
+                    <div>
+                        <div class="timeline-role">
+                            Social Media & Marketing
+                        </div>
+                        <div class="timeline-description">
+                            Social media, content creation and marketing
+                            in Colombia.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-company">
+                        Creative Media Kos
+                    </div>
+                    <div>
+                        <div class="timeline-role">
+                            Marketing Assistant
+                        </div>
+                        <div class="timeline-description">
+                            Digital marketing, website management
+                            and creative content.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-company">
+                        TÜV SÜD
+                    </div>
+                    <div>
+                        <div class="timeline-role">
+                            HR Internship
+                        </div>
+                        <div class="timeline-description">
+                            First insights into human resources
+                            and corporate environments.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- HOBBIES -->
+
+    <section id="hobbies">
+        <div class="container reveal">
+
+            <div class="section-number mono">04 / BEYOND WORK</div>
+
+            <h2>
+                A little bit<br>
+                of everything<span class="accent">.</span>
+            </h2>
+
+            <div class="section-text">
+                Outside of work and university, I love exploring
+                different interests, trying new things and finding
+                inspiration in everyday life.
+            </div>
+
+            <div class="hobbies">
+
+                <span class="hobby">Photography & Videography</span>
+                <span class="hobby">Travelling & Exploring</span>
+                <span class="hobby">Cooking & Baking</span>
+                <span class="hobby">Animals & Animal Welfare</span>
+                <span class="hobby">Sports & Outdoor Activities</span>
+                <span class="hobby">Tattoo Art & Creativity</span>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section id="contact" class="contact-section">
+        <div class="container reveal">
+
+  
+
+    <!-- FOOTER -->
+
+    <footer>
+        <div class="container footer-content">
+
+            <span>© <span id="year"></span> PATRICIA KOGLER</span>
+
+            <span class="accent">IT'S NOT THAT DEEP.</span>
+
+            <span>MADE WITH CURIOSITY ♡</span>
+
+        </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
     <script>
-      /* Scripting */
+
+        // Automatically update the year
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+        // Reveal sections when scrolling
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+
+                entries.forEach((entry) => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.12
+            }
+        );
+
+
+        document.querySelectorAll(".reveal").forEach((element) => {
+
+            observer.observe(element);
+
+        });
+
     </script>
-  </body>
+
+</body>
 </html>
